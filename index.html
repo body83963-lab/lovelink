@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveLink ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#100810;color:white;
+font-family:Arial,sans-serif;text-align:center;
+min-height:100vh;
+}
+.page{
+min-height:100vh;padding:35px 20px;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+background:radial-gradient(circle at top,#492039,#100810 65%);
+}
+h1{color:#ff8dbb;font-size:36px}
+p{line-height:2;color:#f5dce8}
+button{
+border:0;border-radius:30px;padding:14px 28px;
+background:#e84c91;color:white;font-size:17px;
+cursor:pointer;margin:12px;
+}
+input,textarea{
+width:90%;max-width:400px;padding:14px;
+border-radius:12px;border:1px solid #bd5485;
+background:#261522;color:white;margin:10px;
+}
+textarea{height:110px}
+.hidden{display:none}
+.envelope{
+font-size:100px;cursor:pointer;
+animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+50%{transform:translateY(-12px)}
+}
+.gallery{
+display:grid;grid-template-columns:1fr 1fr;
+gap:12px;width:100%;max-width:650px;
+}
+.gallery img{
+width:100%;height:220px;object-fit:cover;
+border-radius:15px;border:2px solid #a94b79;
+}
+.card{
+background:#271624;padding:25px;
+border-radius:20px;width:100%;max-width:550px;
+box-shadow:0 0 30px #0008;
+}
+.heart{color:#ff70aa;font-size:25px}
+</style>
+</head>
+<body>
+
+<section class="page" id="login">
+<h1>LoveLink ❤️</h1>
+<p>A little surprise made with love...</p>
+<div class="heart">♥ ♥ ♥</div>
+<input id="password" type="password" placeholder="Enter the secret password">
+<button onclick="login()">Open Your Gift ❤️</button>
+<p id="error"></p>
+</section>
+
+<section class="page hidden" id="welcome">
+<h1>A Special Gift For You</h1>
+<p>Someone has prepared something special...</p>
+<div class="envelope" onclick="openGift()">💌</div>
+<p>Tap the envelope to open it</p>
+</section>
+
+<section class="page hidden" id="message">
+<div class="card">
+<h1>To My Special Person ❤️</h1>
+<p id="mainMessage">
+ربنا يخليكي ليا يا عيوني وتبقي معايا السنين كلها،
+وأعيش معاكي أحلى لحظات عمري.
+</p>
+<div class="heart">♥</div>
+<button onclick="show('photos')">Continue ❤️</button>
+</div>
+</section>
+
+<section class="page hidden" id="photos">
+<h1>Our Beautiful Memories 📸</h1>
+<p>Every picture tells a story...</p>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600" alt="Memory 1">
+<img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600" alt="Memory 2">
+<img src="https://images.unsplash.com/photo-1518621012118-7b7e8d7e8c7e?w=600" alt="Memory 3">
+<img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" alt="Memory 4">
+</div>
+<button onclick="show('surprise')">One More Surprise ❤️</button>
+</section>
+
+<section class="page hidden" id="surprise">
+<div class="card">
+<h1>One Last Thing 💗</h1>
+<p>Thank you for being part of this beautiful story.</p>
+<p>May our memories never end...</p>
+<div style="font-size:55px">💗🌹✨</div>
+<h2 style="color:#ff8dbb">Forever & Always</h2>
+<button onclick="show('final')">Open Final Message</button>
+</div>
+</section>
+
+<section class="page hidden" id="final">
+<h1>I Love You ❤️</h1>
+<p>And this is just the beginning of our story...</p>
+<div style="font-size:65px">💞</div>
+</section>
+
+<script>
+const SECRET_PASSWORD = "1234";
+
+function show(id){
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.add('hidden');
+});
+document.getElementById(id).classList.remove('hidden');
+}
+
+function login(){
+let pass=document.getElementById('password').value;
+if(pass===SECRET_PASSWORD){
+show('welcome');
+}else{
+document.getElementById('error').innerText="Wrong password ❤️";
+}
+}
+
+function openGift(){
+show('message');
+}
+</script>
+
+</body>
+</html>
